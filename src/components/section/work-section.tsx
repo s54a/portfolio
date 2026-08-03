@@ -18,13 +18,13 @@ export default function WorkSection() {
         <AccordionItem
           key={work.company}
           value={work.company}
-          className="grid w-full gap-2 border-b-0"
+          className="grid w-full gap-2"
         >
           <AccordionTrigger className="group cursor-pointer rounded-none p-0 transition-colors hover:no-underline [&>svg]:hidden">
             <div className="flex w-full items-center justify-between gap-x-3 text-left">
               <div className="flex min-w-0 flex-1 items-center gap-x-3">
-                <span className="ring-border flex size-8 flex-none items-center justify-center overflow-hidden rounded-full border p-1 text-center font-bold uppercase shadow ring-2 md:size-10">
-                  BC
+                <span className="flex size-10 flex-none items-center justify-center overflow-hidden text-center font-bold uppercase shadow md:size-10 lg:size-12">
+                  <img src={work.logoUrl} alt={work.company + "logo"} />
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <div className="flex items-center gap-2 leading-none font-semibold">
@@ -59,7 +59,7 @@ export default function WorkSection() {
               </div>
             </div>
           </AccordionTrigger>
-          <AccordionContent className="text-muted-foreground ml-13 p-0 text-xs sm:text-sm">
+          <AccordionContent className="text-muted-foreground ml-15 p-0 text-xs sm:text-sm">
             {work.description}
           </AccordionContent>
         </AccordionItem>

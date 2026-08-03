@@ -73,14 +73,26 @@ export const DATA = {
   },
   work: [
     {
+      company: "Vimaksh",
+      href: "https://www.vimaksh.in/",
+      badges: [],
+      location: "Bengaluru, India",
+      title: "Founding Engineer",
+      logoUrl: "https://www.vimaksh.in/favicon.png",
+      start: "Dec 2024",
+      end: "July 2026",
+      description:
+        "Building Paryatech OS - The Rails, Agents & Infrastructure for Modern Travel Commerce",
+    },
+    {
       company: "Business Culture",
       href: "https://businessculture.co.in/",
       badges: [],
       location: "Jabalpur, India",
       title: "Full Stack Engineer",
-      logoUrl: "",
+      logoUrl: "https://www.businessculture.co.in/favicon.png",
       start: "Dec 2024",
-      end: "Present",
+      end: "July 2026",
       description:
         "Building and maintaining full-stack web applications using Next.js, TypeScript, Node.js, and MongoDB/PostgreSQL. Designing REST APIs, implementing authentication & authorization, and optimizing performance across frontend and backend systems.",
     },
