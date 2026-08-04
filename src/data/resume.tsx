@@ -79,8 +79,8 @@ export const DATA = {
       location: "Bengaluru, India",
       title: "Founding Engineer",
       logoUrl: "https://www.vimaksh.in/favicon.png",
-      start: "Dec 2024",
-      end: "July 2026",
+      start: "August 2026",
+      end: "Present",
       description:
         "Building Paryatech OS - The Rails, Agents & Infrastructure for Modern Travel Commerce",
     },
