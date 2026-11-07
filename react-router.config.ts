@@ -4,7 +4,8 @@ import { getAllTags, getPublishedPosts } from "./src/lib/posts.server";
 // Fully static: every page, feed and post is rendered to a file at build time.
 export default {
   appDirectory: "src",
-  ssr: false,
+  // Dev needs server loaders for drafts and newly created posts without rebuilding.
+  ssr: process.env.NODE_ENV !== "production",
   async prerender() {
     const posts = await getPublishedPosts();
     const tags = await getAllTags();
