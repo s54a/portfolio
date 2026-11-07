@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/cormorant-garamond";
+@import "@fontsource-variable/dm-sans";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: "Cormorant Garamond Variable", Georgia, serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.375rem;
+  --background: oklch(0.988 0.002 90);
+  --foreground: oklch(0.17 0.004 90);
+  --card: oklch(0.988 0.002 90);
+  --card-foreground: oklch(0.17 0.004 90);
+  --popover: oklch(0.988 0.002 90);
+  --popover-foreground: oklch(0.17 0.004 90);
+  --primary: oklch(0.17 0.004 90);
+  --primary-foreground: oklch(0.988 0.002 90);
+  --secondary: oklch(0.955 0.003 90);
+  --secondary-foreground: oklch(0.17 0.004 90);
+  --muted: oklch(0.955 0.003 90);
+  --muted-foreground: oklch(0.47 0.005 90);
+  --accent: oklch(0.945 0.003 90);
+  --accent-foreground: oklch(0.17 0.004 90);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.9 0.004 90);
+  --input: oklch(0.9 0.004 90);
+  --ring: oklch(0.6 0.005 90);
+}
+
+.dark {
+  --background: oklch(0.155 0.003 90);
+  --foreground: oklch(0.94 0.003 90);
+  --card: oklch(0.155 0.003 90);
+  --card-foreground: oklch(0.94 0.003 90);
+  --popover: oklch(0.19 0.003 90);
+  --popover-foreground: oklch(0.94 0.003 90);
+  --primary: oklch(0.94 0.003 90);
+  --primary-foreground: oklch(0.155 0.003 90);
+  --secondary: oklch(0.23 0.003 90);
+  --secondary-foreground: oklch(0.94 0.003 90);
+  --muted: oklch(0.23 0.003 90);
+  --muted-foreground: oklch(0.7 0.004 90);
+  --accent: oklch(0.24 0.003 90);
+  --accent-foreground: oklch(0.94 0.003 90);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(0.28 0.003 90);
+  --input: oklch(0.28 0.003 90);
+  --ring: oklch(0.55 0.004 90);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  ::selection {
+    @apply bg-foreground text-background;
+  }
+}
+
+/* One quiet entrance on page load, skipped for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  .sun-in {
+    animation: sun-in 1.6s ease-out both;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes sun-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.eyebrow {
+  @apply text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase;
+}
+
+/* Blog post typography */
+.prose-post {
+  @apply prose max-w-none prose-neutral dark:prose-invert;
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-links: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-quotes: var(--muted-foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-hr: var(--border);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.prose-post :is(h1, h2, h3, h4) {
+  @apply font-heading font-medium tracking-tight;
+  scroll-margin-top: 5rem;
+}
+.prose-post h2 {
+  @apply text-3xl;
+}
+.prose-post h3 {
+  @apply text-2xl;
+}
+.prose-post :is(h1, h2, h3, h4) a {
+  @apply font-medium no-underline;
+}
+.prose-post :is(h1, h2, h3, h4) a:hover {
+  @apply underline decoration-border underline-offset-4;
+}
+.prose-post p a,
+.prose-post li a {
+  @apply font-normal decoration-muted-foreground/50 underline-offset-4 hover:decoration-foreground;
+}
+.prose-post img {
+  @apply rounded-md border;
+}
+.prose-post blockquote {
+  @apply border-l font-heading text-xl font-normal not-italic;
+}
+.prose-post blockquote p::before,
+.prose-post blockquote p::after {
+  content: none;
+}
+.prose-post :not(pre) > code {
+  @apply rounded bg-muted px-1.5 py-0.5 text-[0.875em] font-normal;
+}
+.prose-post :not(pre) > code::before,
+.prose-post :not(pre) > code::after {
+  content: none;
+}
+.prose-post pre {
+  @apply relative rounded-md border bg-muted/50 text-sm leading-relaxed;
+}
+.prose-post pre.shiki,
+.prose-post pre.shiki span {
+  color: var(--shiki-light);
+}
+.dark .prose-post pre.shiki,
+.dark .prose-post pre.shiki span {
+  color: var(--shiki-dark);
+}
+.prose-post pre .copy-code {
+  @apply absolute top-2 right-2 cursor-pointer rounded border bg-background px-2 py-0.5 font-sans text-xs opacity-0 transition-opacity;
+  color: var(--muted-foreground) !important;
+}
+.prose-post pre:hover .copy-code,
+.prose-post pre .copy-code:focus-visible {
+  @apply opacity-100;
+}
+@media (hover: none) {
+  .prose-post pre .copy-code {
+    @apply opacity-100;
+  }
+}
+.prose-post .markdown-alert {
+  @apply my-6 rounded-md border bg-muted/40 px-4 py-3;
+}
+.prose-post .markdown-alert > :last-child {
+  @apply mb-0;
+}
+.prose-post .markdown-alert-title {
+  @apply mt-0 mb-1 flex items-center gap-2 text-sm font-medium;
+}
+.prose-post .markdown-alert-title svg {
+  @apply size-4 fill-current;
+}
+.prose-post .footnotes {
+  @apply mt-12 border-t text-sm text-muted-foreground;
+}
+.prose-post .footnotes > h2 {
+  @apply sr-only;
+}
+.prose-post input[type="checkbox"] {
+  @apply mr-2 align-middle;
+}
