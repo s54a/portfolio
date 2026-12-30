@@ -21,7 +21,12 @@ export function SiteHeader() {
             Blog
           </NavLink>
           {site.resume ? (
-            <a href={site.resume} className={navClass({ isActive: false })}>
+            <a
+              href={site.resume}
+              target="_blank"
+              rel="noreferrer"
+              className={navClass({ isActive: false })}
+            >
               Resume
             </a>
           ) : null}

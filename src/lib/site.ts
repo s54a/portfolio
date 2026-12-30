@@ -59,6 +59,17 @@ export const site = {
 
   projects: [
     {
+      name: "treeloc",
+      period: "2026",
+      summary:
+        "Fast Rust CLI that prints a project's file tree with right-aligned line counts, per-language LOC totals, smart code-only ignores, LLM token estimates, and CI size thresholds — distributed via install script, Cargo, npm/bunx, .deb, prebuilt binaries, and a VS Code / Cursor extension.",
+      stack: ["Rust", "CLI", "VS Code Extension", "TypeScript"],
+      links: [
+        { label: "treeloc.s54a.in", href: "https://treeloc.s54a.in" },
+        { label: "GitHub", href: "https://github.com/s54a/treeloc" },
+      ],
+    },
+    {
       name: "Paryatech OS",
       period: "2026",
       summary:
