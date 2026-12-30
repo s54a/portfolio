@@ -1,10 +1,11 @@
 import { ArrowUpRight, Download } from "lucide-react";
+import { motion } from "motion/react";
 import { Link, useLoaderData } from "react-router";
 import { PostList } from "@/components/post-list";
 import { Section } from "@/components/section";
 import { pageMeta } from "@/lib/meta";
 import { getPosts } from "@/lib/posts.server";
-import { site } from "@/lib/site";
+import { site, type Project } from "@/lib/site";
 
 export const meta = () => pageMeta({});
 
@@ -12,6 +13,8 @@ export async function loader() {
   const posts = await getPosts({ includeDrafts: import.meta.env.DEV });
   return { posts: posts.slice(0, 3) };
 }
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -27,35 +30,99 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
   );
 }
 
+function ProjectRow({ project, compact = false }: { project: Project; compact?: boolean }) {
+  const hasImage = Boolean(project.image);
+
+  return (
+    <li className={compact ? "py-4" : "py-6"}>
+      <div
+        className={
+          hasImage
+            ? "grid gap-5 sm:grid-cols-[1fr_13rem] sm:items-start sm:gap-8"
+            : undefined
+        }
+      >
+        <div>
+          <div className="flex items-baseline justify-between gap-6">
+            <h3
+              className={
+                compact
+                  ? "font-heading text-xl font-medium"
+                  : "font-heading text-2xl font-medium"
+              }
+            >
+              {project.name}
+            </h3>
+            <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
+              {project.period}
+            </span>
+          </div>
+          <p className="mt-1.5 max-w-2xl leading-relaxed text-muted-foreground">
+            {project.summary}
+          </p>
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm">
+            {project.links.map((link) => (
+              <ExternalLink key={link.href} href={link.href}>
+                {link.label}
+              </ExternalLink>
+            ))}
+            <span className="text-muted-foreground">{project.stack.join(" · ")}</span>
+          </div>
+        </div>
+        {hasImage ? (
+          <img
+            src={project.image}
+            alt={project.name}
+            loading="lazy"
+            className="aspect-[16/10] w-full rounded-sm border bg-muted object-cover"
+          />
+        ) : null}
+      </div>
+    </li>
+  );
+}
+
 export default function Home() {
   const { posts } = useLoaderData<typeof loader>();
 
   return (
     <main className="relative mx-auto max-w-5xl px-6">
-      <img
+      <motion.img
         src="/graphics/sun.webp"
         alt=""
         aria-hidden
-        className="sun-in pointer-events-none absolute -top-4 -right-16 -z-10 w-[15rem] mix-blend-multiply select-none min-[440px]:w-[17rem] sm:-top-16 sm:-right-24 sm:w-[28rem] lg:-right-40 lg:w-[36rem] dark:opacity-80 dark:mix-blend-screen dark:invert"
+        initial={{ opacity: 0, y: 24, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 1.4, ease }}
+        className="pointer-events-none absolute -top-4 -right-16 -z-10 w-[15rem] mix-blend-multiply select-none min-[440px]:w-[17rem] sm:-top-16 sm:-right-24 sm:w-[28rem] lg:-right-40 lg:w-[36rem] dark:opacity-80 dark:mix-blend-screen dark:invert"
       />
 
       <header className="pt-20 sm:pt-32">
-        <h1
-          className="rise font-heading text-6xl leading-[0.95] font-medium tracking-tight sm:text-8xl"
-          style={{ "--i": 0 } as React.CSSProperties}
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease }}
+          className="font-heading text-6xl leading-[0.95] font-medium tracking-tight sm:text-8xl"
         >
           Sooraj
           <br />
           Gupta
-        </h1>
-        <p className="rise mt-6 text-muted-foreground" style={{ "--i": 1 } as React.CSSProperties}>
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1, ease }}
+          className="mt-6 text-muted-foreground"
+        >
           {site.role}
-        </p>
+        </motion.p>
       </header>
 
-      <div
-        className="rise mt-14 grid gap-8 md:grid-cols-[10rem_1fr]"
-        style={{ "--i": 2 } as React.CSSProperties}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 0.18, ease }}
+        className="mt-14 grid gap-8 md:grid-cols-[10rem_1fr]"
       >
         <div>
           {site.photo ? (
@@ -73,53 +140,58 @@ export default function Home() {
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-      </div>
+      </motion.div>
 
-      <Section label="Work" index={3}>
-        <ul className="divide-y border-y">
+      <Section label="Work" index={0}>
+        <div className="space-y-12">
           {site.work.map((job) => (
-            <li
-              key={job.company}
-              className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-            >
-              <span>
-                <ExternalLink href={job.href}>{job.company}</ExternalLink>
-                <span className="text-muted-foreground"> — {job.title}</span>
-              </span>
-              <span className="text-sm text-muted-foreground tabular-nums">{job.period}</span>
-            </li>
+            <div key={job.company}>
+              <div className="flex flex-col gap-1 border-b pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <span>
+                  <ExternalLink href={job.href}>
+                    <span className="font-heading text-2xl font-medium">{job.company}</span>
+                  </ExternalLink>
+                  <span className="text-muted-foreground"> — {job.title}</span>
+                </span>
+                <span className="text-sm text-muted-foreground tabular-nums">{job.period}</span>
+              </div>
+
+              {job.note ? (
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                  {job.note}
+                </p>
+              ) : null}
+
+              {job.projects.length > 0 ? (
+                <ul className="mt-2 divide-y border-l pl-5">
+                  {job.projects.map((project) => (
+                    <ProjectRow key={project.name} project={project} compact />
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section label="Independent" index={1}>
+        <ul className="divide-y border-y">
+          {site.independentProjects.map((project) => (
+            <ProjectRow key={project.name} project={project} />
           ))}
         </ul>
       </Section>
 
-      <Section label="Projects" index={4}>
+      <Section label="Personal" index={2}>
         <ul className="divide-y border-y">
-          {site.projects.map((project) => (
-            <li key={project.name} className="py-6">
-              <div className="flex items-baseline justify-between gap-6">
-                <h3 className="font-heading text-2xl font-medium">{project.name}</h3>
-                <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
-                  {project.period}
-                </span>
-              </div>
-              <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
-                {project.summary}
-              </p>
-              <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm">
-                {project.links.map((link) => (
-                  <ExternalLink key={link.href} href={link.href}>
-                    {link.label}
-                  </ExternalLink>
-                ))}
-                <span className="text-muted-foreground">{project.stack.join(" · ")}</span>
-              </div>
-            </li>
+          {site.personalProjects.map((project) => (
+            <ProjectRow key={project.name} project={project} />
           ))}
         </ul>
       </Section>
 
       {posts.length > 0 ? (
-        <Section label="Writing" index={5}>
+        <Section label="Writing" index={3}>
           <PostList posts={posts} />
           <Link
             to="/blog"
@@ -130,7 +202,7 @@ export default function Home() {
         </Section>
       ) : null}
 
-      <Section label="Contact" index={6}>
+      <Section label="Contact" index={4}>
         <a
           href={`mailto:${site.email}`}
           className="font-heading text-4xl font-medium underline decoration-border decoration-1 underline-offset-8 transition-colors hover:decoration-foreground sm:text-5xl"

@@ -1,3 +1,4 @@
+import { MotionConfig } from "motion/react";
 import {
   isRouteErrorResponse,
   Links,
@@ -35,11 +36,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <div className="flex min-h-svh flex-col overflow-x-clip">
-          <SiteHeader />
-          <div className="flex-1">{children}</div>
-          <SiteFooter />
-        </div>
+        <MotionConfig reducedMotion="user">
+          <div className="flex min-h-svh flex-col overflow-x-clip">
+            <SiteHeader />
+            <div className="flex-1">{children}</div>
+            <SiteFooter />
+          </div>
+        </MotionConfig>
         <ScrollRestoration />
         <Scripts />
         {import.meta.env.PROD && site.analyticsToken ? (

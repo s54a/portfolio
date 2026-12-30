@@ -6,6 +6,18 @@ export type Project = {
   summary: string;
   stack: string[];
   links: { label: string; href: string }[];
+  // Optional screenshot path inside public/, e.g. "/projects/raeeth.webp".
+  // Leaving it omitted renders a clean text-only layout.
+  image?: string;
+};
+
+export type WorkItem = {
+  company: string;
+  href: string;
+  title: string;
+  period: string;
+  note?: string;
+  projects: Project[];
 };
 
 export const site = {
@@ -42,65 +54,85 @@ export const site = {
       href: "https://www.vimaksh.in",
       title: "Founding Engineer",
       period: "Aug 2026 – Nov 2026",
-    },
-    {
-      company: "Team Shiksha",
-      href: "https://rsvp.kim",
-      title: "Open Source Full Stack Engineer",
-      period: "Mar 2026 – Present",
+      projects: [
+        {
+          name: "Paryatech OS",
+          period: "2026",
+          summary:
+            "Travel-agency CRM + ERP: built the Proposal module and Itinerary Builder (hotel search with provider fallback, costing and transport sync, policy presets, templates, region filtering) and the document intake and PaddleOCR preflight pipeline on private R2 across Booking and Query workflows.",
+          stack: ["TypeScript", "Cloudflare Workers", "R2", "PaddleOCR"],
+          links: [],
+        },
+        {
+          name: "Atlas",
+          period: "2026",
+          summary:
+            "Built a 3-Worker travel community core in under a week with DB-backed roles, separate admin and traveller sessions, SQL-composed visibility rules, revision-guarded batch edits, and React Router pre-rendering.",
+          stack: ["Cloudflare Workers", "D1", "React Router", "TypeScript"],
+          links: [{ label: "atlas.paryatech.in", href: "https://atlas.paryatech.in" }],
+        },
+        {
+          name: "Paryatech Statics",
+          period: "2026",
+          summary:
+            "Access-gated internal Worker RPC over 4 D1 databases, KV, and R2, merging GeoNames (1.16M-row index, importance-ranked search, guarded cutover), 34,821 Wikivoyage destinations, visa rules for 217 countries, and R2 photos.",
+          stack: ["Cloudflare Workers RPC", "D1", "KV", "R2"],
+          links: [{ label: "statics.paryatech.in", href: "https://statics.paryatech.in" }],
+        },
+        {
+          name: "Shikharji Yatra",
+          period: "2026",
+          summary:
+            "Pilgrimage travel app for ~250 travellers shipped across App Store, PWA, and Android APK with full WhatsApp OTP setup and bilingual (EN/HI) admin and traveller flows.",
+          stack: ["React 19", "Expo", "Hono", "Drizzle", "D1", "Better Auth"],
+          links: [],
+        },
+      ],
     },
     {
       company: "Business Culture",
       href: "https://www.businessculture.co.in",
       title: "Full Stack Engineer",
       period: "Dec 2024 – Jul 2026",
-    },
-  ],
-
-  projects: [
-    {
-      name: "treeloc",
-      period: "2026",
-      summary:
-        "Fast Rust CLI that prints a project's file tree with right-aligned line counts, per-language LOC totals, smart code-only ignores, LLM token estimates, and CI size thresholds — distributed via install script, Cargo, npm/bunx, .deb, prebuilt binaries, and a VS Code / Cursor extension.",
-      stack: ["Rust", "CLI", "VS Code Extension", "TypeScript"],
-      links: [
-        { label: "treeloc.s54a.in", href: "https://treeloc.s54a.in" },
-        { label: "GitHub", href: "https://github.com/s54a/treeloc" },
+      note: "Also converted ~45k legacy non-Unicode (DevLys) records from Excel to MongoDB and delivered 12+ production websites independently.",
+      projects: [
+        {
+          name: "Vaish Mahasammelan MP",
+          period: "2025 – Present",
+          summary:
+            "Community membership platform with conditional multi-step forms (40+ fields), dynamic Razorpay payments, OTP login, paid matrimony and job board modules, automated email/SMS notifications, and an admin panel.",
+          stack: ["React", "Vite", "Express", "MongoDB"],
+          links: [{ label: "vaishmahasammelanmp.com", href: "https://vaishmahasammelanmp.com" }],
+        },
+        {
+          name: "Real-estate CRM",
+          period: "2024 – 25",
+          summary:
+            "Internal real-estate lead management CRMs with RBAC, inquiry CRUD, follow-up tracking, analytics dashboards, invoicing, admin user management, and Excel exports.",
+          stack: ["React", "Express", "MongoDB", "Chart.js"],
+          links: [{ label: "crm.s54a.in", href: "https://crm.s54a.in" }],
+        },
+        {
+          name: "The Lokmangal",
+          period: "2025",
+          summary:
+            "News publishing platform with a custom CMS, role-based access, server-rendered social previews, and a migration of 8,000+ legacy articles from MySQL to MongoDB.",
+          stack: ["React", "Node.js", "MongoDB", "AWS EC2"],
+          links: [{ label: "thelokmangal.com", href: "https://www.thelokmangal.com" }],
+        },
       ],
     },
     {
-      name: "Paryatech OS",
-      period: "2026",
-      summary:
-        "Travel-agency CRM + ERP: built the Proposal module and Itinerary Builder (hotel search with provider fallback, costing and transport sync, policy presets, templates, region filtering) and the document intake and PaddleOCR preflight pipeline on private R2 across Booking and Query workflows.",
-      stack: ["TypeScript", "Cloudflare Workers", "R2", "PaddleOCR"],
-      links: [],
+      company: "Team Shiksha",
+      href: "https://rsvp.kim",
+      title: "Part-time Open Source Contributor",
+      period: "Mar 2026 – Present",
+      note: "Part of the open-source community behind rsvp.kim, an event management platform on a TypeScript monorepo (Next.js, Express, Prisma, MySQL).",
+      projects: [],
     },
-    {
-      name: "Atlas",
-      period: "2026",
-      summary:
-        "Built a 3-Worker travel community core in under a week with DB-backed roles, separate admin and traveller sessions, SQL-composed visibility rules, revision-guarded batch edits, and React Router pre-rendering.",
-      stack: ["Cloudflare Workers", "D1", "React Router", "TypeScript"],
-      links: [{ label: "atlas.paryatech.in", href: "https://atlas.paryatech.in" }],
-    },
-    {
-      name: "Paryatech Statics",
-      period: "2026",
-      summary:
-        "Access-gated internal Worker RPC over 4 D1 databases, KV, and R2, merging GeoNames (1.16M-row index, importance-ranked search, guarded cutover), 34,821 Wikivoyage destinations, visa rules for 217 countries, and R2 photos.",
-      stack: ["Cloudflare Workers RPC", "D1", "KV", "R2"],
-      links: [{ label: "statics.paryatech.in", href: "https://statics.paryatech.in" }],
-    },
-    {
-      name: "Shikharji Yatra",
-      period: "2026",
-      summary:
-        "Pilgrimage travel app for ~250 travellers shipped across App Store, PWA, and Android APK with full WhatsApp OTP setup and bilingual (EN/HI) admin and traveller flows.",
-      stack: ["React 19", "Expo", "Hono", "Drizzle", "D1", "Better Auth"],
-      links: [],
-    },
+  ] satisfies WorkItem[],
+
+  independentProjects: [
     {
       name: "OBGYN Prep",
       period: "2025 – 26",
@@ -120,37 +152,19 @@ export const site = {
       stack: ["Next.js 16", "React 19", "Drizzle", "PostgreSQL", "Better Auth"],
       links: [{ label: "raeeth.in", href: "https://raeeth.in" }],
     },
+  ] satisfies Project[],
+
+  personalProjects: [
     {
-      name: "rsvp.kim",
-      period: "2026 – Present",
+      name: "treeloc",
+      period: "2026",
       summary:
-        "Open-source event management platform built on a TypeScript monorepo as part of Team Shiksha.",
-      stack: ["Next.js", "Express", "Prisma", "MySQL"],
-      links: [{ label: "rsvp.kim", href: "https://rsvp.kim" }],
-    },
-    {
-      name: "Vaish Mahasammelan MP",
-      period: "2025 – Present",
-      summary:
-        "Community membership platform with conditional multi-step forms (40+ fields), dynamic Razorpay payments, OTP login, paid matrimony and job board modules, automated email/SMS notifications, and an admin panel.",
-      stack: ["React", "Vite", "Express", "MongoDB"],
-      links: [{ label: "vaishmahasammelanmp.com", href: "https://vaishmahasammelanmp.com" }],
-    },
-    {
-      name: "The Lokmangal",
-      period: "2025",
-      summary:
-        "News publishing platform with a custom CMS, role-based access, server-rendered social previews, and a migration of 8,000+ legacy articles from MySQL to MongoDB.",
-      stack: ["React", "Node.js", "MongoDB", "AWS EC2"],
-      links: [{ label: "thelokmangal.com", href: "https://www.thelokmangal.com" }],
-    },
-    {
-      name: "Real-estate CRM",
-      period: "2024 – 25",
-      summary:
-        "Internal real-estate lead management CRMs with RBAC, inquiry CRUD, follow-up tracking, analytics dashboards, invoicing, admin user management, and Excel exports.",
-      stack: ["React", "Express", "MongoDB", "Chart.js"],
-      links: [{ label: "crm.s54a.in", href: "https://crm.s54a.in" }],
+        "Fast Rust CLI that prints a project's file tree with right-aligned line counts, per-language LOC totals, smart code-only ignores, LLM token estimates, and CI size thresholds — distributed via install script, Cargo, npm/bunx, .deb, prebuilt binaries, and a VS Code / Cursor extension.",
+      stack: ["Rust", "CLI", "VS Code Extension", "TypeScript"],
+      links: [
+        { label: "treeloc.s54a.in", href: "https://treeloc.s54a.in" },
+        { label: "GitHub", href: "https://github.com/s54a/treeloc" },
+      ],
     },
   ] satisfies Project[],
 };
