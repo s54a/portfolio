@@ -14,7 +14,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-20 bg-background/85 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link to="/" className="font-heading text-xl font-medium">
-          {site.name}
+          s54a
         </Link>
         <nav className="flex items-center gap-5">
           <NavLink to="/blog" className={navClass}>

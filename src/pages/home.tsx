@@ -51,18 +51,6 @@ export default function Home() {
         <p className="rise mt-6 text-muted-foreground" style={{ "--i": 1 } as React.CSSProperties}>
           {site.role}
         </p>
-        {site.resume ? (
-          <div className="rise mt-5" style={{ "--i": 1 } as React.CSSProperties}>
-            <a
-              href={site.resume}
-              download="Sooraj_Gupta_Resume_2027.pdf"
-              className="inline-flex items-center gap-2 text-sm underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-            >
-              <Download className="size-3.5 text-muted-foreground" aria-hidden />
-              Download resume
-            </a>
-          </div>
-        ) : null}
       </header>
 
       <div
