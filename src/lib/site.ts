@@ -10,7 +10,7 @@ export type Project = {
 
 export const site = {
   name: "Sooraj Gupta",
-  role: "Full-stack engineer · TypeScript, React / Next.js, Node / Hono, Cloudflare",
+  role: "Full-stack engineer · TypeScript, React / Next.js, Node / Hono, PostgreSQL",
   description:
     "Full-stack engineer with 2 years of production experience shipping web and mobile products end-to-end across travel-tech, eCommerce, ed-tech, CRM, and community platforms.",
   url: "https://s54a.in",
@@ -25,7 +25,7 @@ export const site = {
 
   bio: [
     "Full-stack engineer with 2 years of production experience shipping web and mobile products end-to-end across travel-tech, eCommerce, ed-tech, CRM, and community platforms.",
-    "I work primarily in TypeScript (React, Next.js, Hono, Express) on Cloudflare (Workers, D1, R2, KV) and PostgreSQL.",
+    "I work primarily in TypeScript (React, Next.js, Hono, Express) with PostgreSQL and MongoDB, deploying across Cloudflare (Workers, D1, R2, KV), AWS (EC2, S3, CloudFront), and Docker.",
     "Comfortable owning features from brief to production: database design, auth, payments, RBAC, data migrations, and app-store releases.",
   ],
 
