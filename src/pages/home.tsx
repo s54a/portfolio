@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
 import { motion } from "motion/react";
 import { Link, useLoaderData } from "react-router";
@@ -15,6 +16,7 @@ export async function loader() {
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
+const DEFAULT_VISIBLE = 4;
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -116,7 +118,7 @@ function ProjectRow({
               >
                 <img
                   src={item.src}
-                  alt={`${project.name} — ${item.label}`}
+                  alt={`${project.name}: ${item.label}`}
                   loading="lazy"
                   className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.03]"
                 />
@@ -129,6 +131,46 @@ function ProjectRow({
         </div>
       ) : null}
     </motion.li>
+  );
+}
+
+function ProjectList({
+  projects,
+  compact = false,
+  bordered = true,
+  limit = DEFAULT_VISIBLE,
+}: {
+  projects: Project[];
+  compact?: boolean;
+  bordered?: boolean;
+  limit?: number;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const hasMore = projects.length > limit;
+  const visible = expanded ? projects : projects.slice(0, limit);
+  const remaining = projects.length - limit;
+
+  return (
+    <div>
+      <ul
+        className={
+          bordered ? "divide-y border-y" : "mt-2 divide-y border-l pl-5"
+        }
+      >
+        {visible.map((project, i) => (
+          <ProjectRow key={project.name} project={project} compact={compact} delay={i} />
+        ))}
+      </ul>
+      {hasMore ? (
+        <button
+          type="button"
+          onClick={() => setExpanded((prev) => !prev)}
+          className="mt-4 cursor-pointer text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+        >
+          {expanded ? "Show less" : `Show ${remaining} more`}
+        </button>
+      ) : null}
+    </div>
   );
 }
 
@@ -201,7 +243,7 @@ export default function Home() {
                   <ExternalLink href={job.href}>
                     <span className="font-heading text-2xl font-medium">{job.company}</span>
                   </ExternalLink>
-                  <span className="text-muted-foreground"> — {job.title}</span>
+                  <span className="text-muted-foreground"> · {job.title}</span>
                 </span>
                 <span className="text-sm text-muted-foreground tabular-nums">{job.period}</span>
               </div>
@@ -213,11 +255,7 @@ export default function Home() {
               ) : null}
 
               {job.projects.length > 0 ? (
-                <ul className="mt-2 divide-y border-l pl-5">
-                  {job.projects.map((project, i) => (
-                    <ProjectRow key={project.name} project={project} compact delay={i} />
-                  ))}
-                </ul>
+                <ProjectList projects={job.projects} compact bordered={false} />
               ) : null}
             </div>
           ))}
@@ -225,19 +263,11 @@ export default function Home() {
       </Section>
 
       <Section label="Independent" index={1}>
-        <ul className="divide-y border-y">
-          {site.independentProjects.map((project, i) => (
-            <ProjectRow key={project.name} project={project} delay={i} />
-          ))}
-        </ul>
+        <ProjectList projects={site.independentProjects} />
       </Section>
 
       <Section label="Personal" index={2}>
-        <ul className="divide-y border-y">
-          {site.personalProjects.map((project, i) => (
-            <ProjectRow key={project.name} project={project} delay={i} />
-          ))}
-        </ul>
+        <ProjectList projects={site.personalProjects} />
       </Section>
 
       <Section label="npm" index={3}>

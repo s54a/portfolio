@@ -38,7 +38,7 @@ export const site = {
   photo: null as string | null,
   resume: "/Sooraj_Gupta_Resume_2027.pdf" as string | null,
 
-  // Site token from Cloudflare dashboard → Analytics & Logs → Web Analytics.
+  // Site token from Cloudflare dashboard -> Analytics & Logs -> Web Analytics.
   analyticsToken: "",
 
   bio: [
@@ -59,13 +59,13 @@ export const site = {
       company: "Vimaksh Private Limited",
       href: "https://www.vimaksh.in",
       title: "Founding Engineer",
-      period: "Aug 2026 – Nov 2026",
+      period: "Aug 2026 - Nov 2026",
       projects: [
         {
           name: "Paryatech OS",
           period: "2026",
           summary:
-            "Travel-agency CRM + ERP: built the Proposal module and Itinerary Builder (hotel search with provider fallback, costing and transport sync, policy presets, templates, region filtering) and the document intake and PaddleOCR preflight pipeline on private R2 across Booking and Query workflows; also contributed security audits and Dokploy/GHCR preview fixes.",
+            "Travel-agency CRM + ERP: built the Proposal module and Itinerary Builder (hotel search with provider fallback, costing and transport sync, policy presets, templates, region filtering) and the document intake and PaddleOCR preflight pipeline on private R2 across Booking and Query workflows. Also contributed security audits and Dokploy/GHCR preview fixes.",
           stack: ["TypeScript", "Cloudflare Workers", "R2", "PaddleOCR"],
           links: [{ label: "paryatech.in", href: "https://www.paryatech.in/" }],
           image: "/projects/paryatech.webp",
@@ -78,14 +78,6 @@ export const site = {
           stack: ["Cloudflare Workers", "D1", "React Router", "TypeScript"],
           links: [{ label: "atlas.paryatech.in", href: "https://atlas.paryatech.in" }],
           image: "/projects/atlas.webp",
-        },
-        {
-          name: "Paryatech Statics",
-          period: "2026",
-          summary:
-            "Access-gated internal Worker RPC over 4 D1 databases, KV, and R2, merging GeoNames (1.16M-row index, importance-ranked search, guarded cutover), 34,821 Wikivoyage destinations, visa rules for 217 countries, and R2 photos.",
-          stack: ["Cloudflare Workers RPC", "D1", "KV", "R2"],
-          links: [{ label: "statics.paryatech.in", href: "https://statics.paryatech.in" }],
         },
         {
           name: "Shikharji Yatra",
@@ -102,6 +94,14 @@ export const site = {
             { label: "Android APK", href: "https://shikharji-yatra.vimaksh.in/download" },
           ],
           image: "/projects/shikharji.webp",
+        },
+        {
+          name: "Paryatech Statics",
+          period: "2026",
+          summary:
+            "Access-gated internal Worker RPC over 4 D1 databases, KV, and R2, merging GeoNames (1.16M-row index, importance-ranked search, guarded cutover), 34,821 Wikivoyage destinations, visa rules for 217 countries, and R2 photos.",
+          stack: ["Cloudflare Workers RPC", "D1", "KV", "R2"],
+          links: [{ label: "statics.paryatech.in", href: "https://statics.paryatech.in" }],
         },
         {
           name: "Payment Gateway Prototype",
@@ -126,12 +126,12 @@ export const site = {
       company: "Business Culture",
       href: "https://www.businessculture.co.in",
       title: "Full Stack Engineer",
-      period: "Dec 2024 – Jul 2026",
-      note: "Also converted ~45k non-Unicode (DevLys) records from Excel to MongoDB and shipped 12+ production sites independently including Century Group, Krishnashray Senior Living, HCET Website, Oswal Udyog, edu-crm, and Hyundai dealership sites (ASM, Harsh, CI, Kasliwal).",
+      period: "Dec 2024 - Jul 2026",
+      note: "Also converted ~45k non-Unicode (DevLys) records from Excel to MongoDB and shipped 12+ static and lead-gen sites including Century Group, Krishnashray Senior Living, HCET, Oswal Udyog, Business Culture, Ispire Salon, and Hyundai dealerships (ASM, CI, Harsh, Kasliwal).",
       projects: [
         {
           name: "Vaish Mahasammelan MP",
-          period: "2025 – Present",
+          period: "2025 - Present",
           summary:
             "Community membership platform with conditional multi-step forms (40+ fields), dynamic Razorpay payments, OTP login, paid matrimony and job board modules, automated email/SMS notifications, and an admin panel.",
           stack: ["React", "Vite", "Express", "MongoDB"],
@@ -140,7 +140,7 @@ export const site = {
         },
         {
           name: "CRM Systems",
-          period: "2024 – 25",
+          period: "2024 - 25",
           summary:
             "Internal real-estate lead management CRMs (Century Group, Krishnashray, Business Culture) with RBAC, inquiry CRUD, follow-up tracking, analytics dashboards, Excel exports, and user management.",
           stack: ["React", "Express", "MongoDB", "Chart.js"],
@@ -161,7 +161,7 @@ export const site = {
       company: "Team Shiksha",
       href: "https://rsvp.kim",
       title: "Part-time Open Source Contributor",
-      period: "Mar 2026 – Present",
+      period: "Mar 2026 - Present",
       note: "Part of the open-source community behind rsvp.kim, an event management platform on a TypeScript monorepo (Next.js, Express, Prisma, MySQL).",
       projects: [],
     },
@@ -170,9 +170,9 @@ export const site = {
   independentProjects: [
     {
       name: "OBGYN Prep",
-      period: "2025 – 26",
+      period: "2025 - 26",
       summary:
-        "Full ed-tech ecosystem built on a single backend: course storefront, admin dashboard, and Expo/React Native iOS & Android apps featuring Razorpay payments, OTP auth, presigned S3 uploads, screen-capture prevention, and multi-session management.",
+        "Full ed-tech ecosystem built on a single backend: course storefront, admin dashboard, and Expo/React Native iOS and Android apps featuring Razorpay payments, OTP auth, presigned S3 uploads, screen-capture prevention, and multi-session management.",
       stack: ["React", "React Native", "Expo", "Node.js", "MongoDB", "AWS S3"],
       links: [
         { label: "obgynprep.in", href: "https://obgynprep.in" },
@@ -197,6 +197,15 @@ export const site = {
       image: "/projects/raeeth.webp",
     },
     {
+      name: "Atelier by Anami",
+      period: "2026",
+      summary:
+        "Multi-app monorepo for a curated decor and lighting brand in Jabalpur covering storefront, admin panel, client questionnaire, and showroom scheduler.",
+      stack: ["Next.js", "React", "TypeScript", "Turborepo"],
+      links: [{ label: "staging.atelierbyanami.com", href: "https://staging.atelierbyanami.com" }],
+      image: "/projects/atelier.webp",
+    },
+    {
       name: "The Lokmangal",
       period: "2025",
       summary:
@@ -204,6 +213,14 @@ export const site = {
       stack: ["React", "Node.js", "MongoDB", "AWS EC2"],
       links: [{ label: "thelokmangal.com", href: "https://www.thelokmangal.com" }],
       image: "/projects/lokmangal.webp",
+    },
+    {
+      name: "Kartavya Fireworks",
+      period: "2026",
+      summary:
+        "Multi-app storefront and admin setup with custom sub-apps (storefront, admin, lakshay, vasu) built for seasonal fireworks retail operations.",
+      stack: ["React", "TypeScript", "Turborepo"],
+      links: [],
     },
     {
       name: "Cinematic Akash",
@@ -214,6 +231,23 @@ export const site = {
       links: [{ label: "cinematicakash.in", href: "https://cinematicakash.in" }],
       image: "/projects/akash.webp",
     },
+    {
+      name: "Sahil Jaiswal Portfolio",
+      period: "2025",
+      summary:
+        "Personal portfolio site built for a cinematographer, video editor, and content creator with cinematic presentation and booking flow.",
+      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      links: [{ label: "sahiljaiswal.com", href: "https://www.sahiljaiswal.com" }],
+      image: "/projects/sahil-portfolio.webp",
+    },
+    {
+      name: "Jyamiti Design Studio",
+      period: "2025",
+      summary:
+        "Architecture and design studio website built with React Router and deployed on Cloudflare.",
+      stack: ["React Router", "TypeScript", "Tailwind CSS", "Cloudflare"],
+      links: [],
+    },
   ] satisfies Project[],
 
   personalProjects: [
@@ -221,13 +255,22 @@ export const site = {
       name: "treeloc",
       period: "Dec 2026",
       summary:
-        "Fast directory tree and line-of-code auditor in Rust with smart code-only defaults, LLM token estimates, and CI size thresholds — distributed via install script, Cargo, npm/bunx, .deb, prebuilt binaries, and a VS Code / Cursor extension.",
+        "Fast directory tree and line-of-code auditor in Rust with smart code-only defaults, LLM token estimates, and CI size thresholds. Distributed via install script, Cargo, npm/bunx, .deb, prebuilt binaries, and a VS Code / Cursor extension.",
       stack: ["Rust", "CLI", "VS Code Extension", "TypeScript"],
       links: [
         { label: "treeloc.s54a.in", href: "https://treeloc.s54a.in" },
         { label: "GitHub", href: "https://github.com/s54a/treeloc" },
       ],
       image: "/projects/treeloc.webp",
+    },
+    {
+      name: "tab-cleaner-extension",
+      period: "Dec 2026",
+      summary:
+        "Cross-browser extension that closes distracting tabs on wildcard/regex rules and archives them for session, website, or multi-select restore.",
+      stack: ["TypeScript", "WebExtensions", "Bun"],
+      links: [{ label: "GitHub", href: "https://github.com/s54a/tab-cleaner-extension" }],
+      image: "/projects/tab-cleaner.webp",
     },
     {
       name: "shikaku-solver",
@@ -239,12 +282,16 @@ export const site = {
       image: "/projects/shikaku.webp",
     },
     {
-      name: "tab-cleaner-extension",
-      period: "Dec 2026",
+      name: "MultiSearch",
+      period: "Aug 2022",
       summary:
-        "Cross-browser extension that closes distracting tabs on wildcard/regex rules and archives them for session, website, or multi-select restore.",
-      stack: ["TypeScript", "WebExtensions", "Bun"],
-      links: [{ label: "GitHub", href: "https://github.com/s54a/tab-cleaner-extension" }],
+        "Fast local-first launcher to search across 106+ search engines, sites, AI tools, and apps from a single bar with keyboard shortcuts.",
+      stack: ["TypeScript", "React", "Shortcuts"],
+      links: [
+        { label: "multisearch.s54a.in", href: "https://multisearch.s54a.in" },
+        { label: "GitHub", href: "https://github.com/s54a/MultiSearch" },
+      ],
+      image: "/projects/multisearch.webp",
     },
     {
       name: "image-compression-playground",
@@ -264,16 +311,11 @@ export const site = {
       links: [{ label: "GitHub", href: "https://github.com/s54a/bullmq-backend-project" }],
     },
     {
-      name: "MultiSearch",
-      period: "Aug 2022",
-      summary:
-        "Fast local-first launcher to search across 106+ search engines, sites, AI tools, and apps from a single bar with keyboard shortcuts.",
-      stack: ["TypeScript", "React", "Shortcuts"],
-      links: [
-        { label: "multisearch.s54a.in", href: "https://multisearch.s54a.in" },
-        { label: "GitHub", href: "https://github.com/s54a/MultiSearch" },
-      ],
-      image: "/projects/multisearch.webp",
+      name: "RemoteWorkTimeConverter",
+      period: "May 2024",
+      summary: "Lightweight timezone converter utility built for remote collaboration.",
+      stack: ["TypeScript", "React"],
+      links: [],
     },
   ] satisfies Project[],
 
