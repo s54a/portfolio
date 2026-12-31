@@ -342,11 +342,13 @@ export const site = {
       links: [{ label: "GitHub", href: "https://github.com/s54a/bullmq-backend-project" }],
     },
     {
-      name: "RemoteWorkTimeConverter",
+      name: "Global Time Converter",
       period: "May 2024",
-      summary: "Lightweight timezone converter utility built for remote collaboration.",
+      summary:
+        "24-hour world time and market overlap tool covering 48 cities and exchanges with DST adjustment, workday windows, live open/closed indicators, search, and custom places.",
       stack: ["TypeScript", "React"],
       links: [],
+      image: "/projects/remote-time.webp",
     },
   ] satisfies Project[],
 
