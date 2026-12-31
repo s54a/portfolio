@@ -186,7 +186,7 @@ export const site = {
         { label: "Storefront", src: "/projects/obgynprep.webp" },
         { label: "iOS App", src: "/projects/obgynprep-app.webp" },
         { label: "Android App (Google Play)", src: "/projects/obgynprep-android.webp" },
-        { label: "Admin & Auth", src: "/projects/obgynprep-admin.webp" },
+        { label: "Admin", src: "/projects/obgynprep-admin.webp" },
       ],
     },
     {
