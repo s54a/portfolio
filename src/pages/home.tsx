@@ -39,6 +39,7 @@ function ProjectRow({
   compact?: boolean;
   delay?: number;
 }) {
+  const hasGallery = Boolean(project.images && project.images.length > 0);
   const hasImage = Boolean(project.image);
 
   return (
@@ -46,12 +47,12 @@ function ProjectRow({
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.5, delay: Math.min(delay * 0.06, 0.24), ease }}
+      transition={{ duration: 0.5, delay: Math.min(delay * 0.05, 0.2), ease }}
       className={compact ? "py-5" : "py-6"}
     >
       <div
         className={
-          hasImage
+          hasImage && !hasGallery
             ? "grid gap-5 sm:grid-cols-[1fr_14rem] sm:items-start sm:gap-8"
             : undefined
         }
@@ -85,17 +86,48 @@ function ProjectRow({
             </span>
           </div>
         </div>
-        {hasImage ? (
-          <div className="overflow-hidden rounded-sm border bg-muted">
+
+        {hasImage && !hasGallery ? (
+          <a
+            href={project.image}
+            target="_blank"
+            rel="noreferrer"
+            className="block overflow-hidden rounded-sm border bg-muted"
+          >
             <img
               src={project.image}
               alt={project.name}
               loading="lazy"
               className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.03]"
             />
-          </div>
+          </a>
         ) : null}
       </div>
+
+      {hasGallery && project.images ? (
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {project.images.map((item) => (
+            <figure key={item.src} className="space-y-1.5">
+              <a
+                href={item.src}
+                target="_blank"
+                rel="noreferrer"
+                className="block overflow-hidden rounded-sm border bg-muted"
+              >
+                <img
+                  src={item.src}
+                  alt={`${project.name} — ${item.label}`}
+                  loading="lazy"
+                  className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.03]"
+                />
+              </a>
+              <figcaption className="fira-ligatures text-xs text-muted-foreground">
+                {item.label}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : null}
     </motion.li>
   );
 }
@@ -208,8 +240,29 @@ export default function Home() {
         </ul>
       </Section>
 
+      <Section label="npm" index={3}>
+        <ul className="divide-y border-y">
+          {site.npmPackages.map((pkg) => (
+            <li
+              key={pkg.name}
+              className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+            >
+              <div>
+                <ExternalLink href={pkg.href}>
+                  <span className="fira-ligatures text-sm font-medium">{pkg.name}</span>
+                </ExternalLink>
+                <span className="ml-2 text-sm text-muted-foreground">{pkg.summary}</span>
+              </div>
+              <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
+                {pkg.period}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       {posts.length > 0 ? (
-        <Section label="Writing" index={3}>
+        <Section label="Writing" index={4}>
           <PostList posts={posts} />
           <Link
             to="/blog"
@@ -220,7 +273,7 @@ export default function Home() {
         </Section>
       ) : null}
 
-      <Section label="Contact" index={4}>
+      <Section label="Contact" index={5}>
         <a
           href={`mailto:${site.email}`}
           className="font-heading text-4xl font-medium underline decoration-border decoration-1 underline-offset-8 transition-colors hover:decoration-foreground sm:text-5xl"

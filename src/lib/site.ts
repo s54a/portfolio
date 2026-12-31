@@ -1,14 +1,20 @@
 // All the site's content that isn't a blog post lives here. Edit freely.
 
+export type ProjectImage = {
+  label: string;
+  src: string;
+};
+
 export type Project = {
   name: string;
   period: string;
   summary: string;
   stack: string[];
   links: { label: string; href: string }[];
-  // Optional screenshot path inside public/, e.g. "/projects/raeeth.webp".
-  // Leaving it omitted renders a clean text-only layout.
+  // Single screenshot path inside public/, e.g. "/projects/raeeth.webp".
   image?: string;
+  // Optional multi-image gallery (e.g. storefront + mobile app + admin).
+  images?: ProjectImage[];
 };
 
 export type WorkItem = {
@@ -61,7 +67,8 @@ export const site = {
           summary:
             "Travel-agency CRM + ERP: built the Proposal module and Itinerary Builder (hotel search with provider fallback, costing and transport sync, policy presets, templates, region filtering) and the document intake and PaddleOCR preflight pipeline on private R2 across Booking and Query workflows; also contributed security audits and Dokploy/GHCR preview fixes.",
           stack: ["TypeScript", "Cloudflare Workers", "R2", "PaddleOCR"],
-          links: [],
+          links: [{ label: "paryatech.in", href: "https://www.paryatech.in/" }],
+          image: "/projects/paryatech.webp",
         },
         {
           name: "Atlas",
@@ -111,6 +118,7 @@ export const site = {
             "FastAPI and PaddleOCR (PP-OCRv6) service with Docker (CPU/GPU), React inspection UI, and checksum parsers for Aadhaar (Verhoeff), PAN, and passport TD3 MRZ (17 pytest tests runnable without model weights).",
           stack: ["Python", "FastAPI", "PaddleOCR", "Docker", "React"],
           links: [],
+          image: "/projects/ocr-service.webp",
         },
       ],
     },
@@ -119,7 +127,7 @@ export const site = {
       href: "https://www.businessculture.co.in",
       title: "Full Stack Engineer",
       period: "Dec 2024 – Jul 2026",
-      note: "Also converted ~45k non-Unicode (DevLys) records from Excel sheets to MongoDB and delivered 12+ production websites independently (corporate sites, lead-gen landing pages, and senior living platform).",
+      note: "Also converted ~45k non-Unicode (DevLys) records from Excel to MongoDB and shipped 12+ production sites independently including Century Group, Krishnashray Senior Living, HCET Website, Oswal Udyog, edu-crm, and Hyundai dealership sites (ASM, Harsh, CI, Kasliwal).",
       projects: [
         {
           name: "Vaish Mahasammelan MP",
@@ -134,10 +142,18 @@ export const site = {
           name: "CRM Systems",
           period: "2024 – 25",
           summary:
-            "Internal real-estate lead management CRMs (Century Group, Krishnashray, Business Culture) with RBAC, inquiry CRUD, follow-up tracking, analytics dashboards, invoicing, admin user management, and Excel exports.",
+            "Internal real-estate lead management CRMs (Century Group, Krishnashray, Business Culture) with RBAC, inquiry CRUD, follow-up tracking, analytics dashboards, Excel exports, and user management.",
           stack: ["React", "Express", "MongoDB", "Chart.js"],
           links: [{ label: "crm.s54a.in", href: "https://crm.s54a.in" }],
           image: "/projects/crm.webp",
+        },
+        {
+          name: "Billing & Invoicing",
+          period: "2025",
+          summary:
+            "Internal billing and invoicing tool with client records, itemized GST invoices, status tracking, and printable exports used alongside the agency CRM.",
+          stack: ["React", "Node.js", "MongoDB"],
+          links: [],
         },
       ],
     },
@@ -156,8 +172,8 @@ export const site = {
       name: "OBGYN Prep",
       period: "2025 – 26",
       summary:
-        "Ed-tech platform with course storefront, admin dashboard, and Expo/React Native iOS and Android apps served by a single backend, featuring Razorpay payments, OTP auth, presigned S3 uploads, screen-capture prevention, and multi-session management.",
-      stack: ["React", "React Native", "Node.js", "MongoDB", "AWS S3"],
+        "Full ed-tech ecosystem built on a single backend: course storefront, admin dashboard, and Expo/React Native iOS & Android apps featuring Razorpay payments, OTP auth, presigned S3 uploads, screen-capture prevention, and multi-session management.",
+      stack: ["React", "React Native", "Expo", "Node.js", "MongoDB", "AWS S3"],
       links: [
         { label: "obgynprep.in", href: "https://obgynprep.in" },
         { label: "App Store", href: "https://apps.apple.com/in/app/obgyn-prep/id6754720569" },
@@ -166,7 +182,10 @@ export const site = {
           href: "https://play.google.com/store/apps/details?id=com.shradhasoni.obgynprep",
         },
       ],
-      image: "/projects/obgynprep.webp",
+      images: [
+        { label: "Storefront", src: "/projects/obgynprep.webp" },
+        { label: "iOS & Android", src: "/projects/obgynprep-app.webp" },
+      ],
     },
     {
       name: "Raeeth",
@@ -200,9 +219,9 @@ export const site = {
   personalProjects: [
     {
       name: "treeloc",
-      period: "2026",
+      period: "Dec 2026",
       summary:
-        "Fast Rust CLI that prints a project's file tree with right-aligned line counts, per-language LOC totals, smart code-only ignores, LLM token estimates, and CI size thresholds — distributed via install script, Cargo, npm/bunx, .deb, prebuilt binaries, and a VS Code / Cursor extension.",
+        "Fast directory tree and line-of-code auditor in Rust with smart code-only defaults, LLM token estimates, and CI size thresholds — distributed via install script, Cargo, npm/bunx, .deb, prebuilt binaries, and a VS Code / Cursor extension.",
       stack: ["Rust", "CLI", "VS Code Extension", "TypeScript"],
       links: [
         { label: "treeloc.s54a.in", href: "https://treeloc.s54a.in" },
@@ -210,5 +229,78 @@ export const site = {
       ],
       image: "/projects/treeloc.webp",
     },
+    {
+      name: "shikaku-solver",
+      period: "Dec 2026",
+      summary:
+        "Browser-based Shikaku puzzle player and solver with offline tesseract.js OCR screenshot import, built with React, React Router, TypeScript, Tailwind CSS, and Cloudflare.",
+      stack: ["React", "React Router", "tesseract.js", "TypeScript", "Cloudflare"],
+      links: [{ label: "GitHub", href: "https://github.com/s54a/shikaku-solver" }],
+      image: "/projects/shikaku.webp",
+    },
+    {
+      name: "tab-cleaner-extension",
+      period: "Dec 2026",
+      summary:
+        "Cross-browser extension that closes distracting tabs on wildcard/regex rules and archives them for session, website, or multi-select restore.",
+      stack: ["TypeScript", "WebExtensions", "Bun"],
+      links: [{ label: "GitHub", href: "https://github.com/s54a/tab-cleaner-extension" }],
+    },
+    {
+      name: "image-compression-playground",
+      period: "Oct 2026",
+      summary:
+        "Browser-based image compression tool with side-by-side comparison, quality/size targets, and automatic WebP fallback.",
+      stack: ["TypeScript", "Vite", "Bun"],
+      links: [{ label: "GitHub", href: "https://github.com/s54a/image-compression-playground" }],
+      image: "/projects/image-compression.webp",
+    },
+    {
+      name: "bullmq-backend-project",
+      period: "Jul 2026",
+      summary:
+        "Rate-limited multi-tenant AI API gateway with BullMQ queues, Redis, Opossum circuit breaker, PostgreSQL/Drizzle, k6 load tests, and a React 19 dashboard.",
+      stack: ["TypeScript", "BullMQ", "Redis", "PostgreSQL", "Drizzle", "React 19"],
+      links: [{ label: "GitHub", href: "https://github.com/s54a/bullmq-backend-project" }],
+    },
+    {
+      name: "MultiSearch",
+      period: "Aug 2022",
+      summary:
+        "Fast local-first launcher to search across 106+ search engines, sites, AI tools, and apps from a single bar with keyboard shortcuts.",
+      stack: ["TypeScript", "React", "Shortcuts"],
+      links: [
+        { label: "multisearch.s54a.in", href: "https://multisearch.s54a.in" },
+        { label: "GitHub", href: "https://github.com/s54a/MultiSearch" },
+      ],
+      image: "/projects/multisearch.webp",
+    },
   ] satisfies Project[],
+
+  npmPackages: [
+    {
+      name: "@s54a/init",
+      period: "Mar 2024",
+      summary: "CLI scaffolding utility published on npm.",
+      href: "https://www.npmjs.com/package/@s54a/init",
+    },
+    {
+      name: "@s54a/cliclock",
+      period: "Apr 2024",
+      summary: "Terminal clock CLI written in TypeScript.",
+      href: "https://www.npmjs.com/package/@s54a/cliclock",
+    },
+    {
+      name: "playsoundwithvlc",
+      period: "Apr 2024",
+      summary: "Lightweight wrapper to play audio alerts through VLC.",
+      href: "https://www.npmjs.com/package/playsoundwithvlc",
+    },
+    {
+      name: "plugunplugreminder",
+      period: "May 2024",
+      summary: "Laptop charger plug/unplug battery reminder CLI.",
+      href: "https://www.npmjs.com/package/plugunplugreminder",
+    },
+  ],
 };
