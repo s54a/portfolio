@@ -184,7 +184,9 @@ export const site = {
       ],
       images: [
         { label: "Storefront", src: "/projects/obgynprep.webp" },
-        { label: "iOS & Android", src: "/projects/obgynprep-app.webp" },
+        { label: "iOS App", src: "/projects/obgynprep-app.webp" },
+        { label: "Android App (Google Play)", src: "/projects/obgynprep-android.webp" },
+        { label: "Admin & Auth", src: "/projects/obgynprep-admin.webp" },
       ],
     },
     {
@@ -194,7 +196,10 @@ export const site = {
         "Streetwear eCommerce monorepo with a custom WhatsApp integration for sending OTPs and bills, Google OAuth, product variants, cart/order flow, Razorpay payments, and an admin analytics panel.",
       stack: ["Next.js 16", "React 19", "Drizzle", "PostgreSQL", "Better Auth"],
       links: [{ label: "raeeth.in", href: "https://raeeth.in" }],
-      image: "/projects/raeeth.webp",
+      images: [
+        { label: "Storefront", src: "/projects/raeeth.webp" },
+        { label: "Admin", src: "/projects/raeeth-admin.webp" },
+      ],
     },
     {
       name: "Atelier by Anami",
@@ -203,7 +208,10 @@ export const site = {
         "Multi-app monorepo for a curated decor and lighting brand in Jabalpur covering storefront, admin panel, client questionnaire, and showroom scheduler.",
       stack: ["Next.js", "React", "TypeScript", "Turborepo"],
       links: [{ label: "staging.atelierbyanami.com", href: "https://staging.atelierbyanami.com" }],
-      image: "/projects/atelier.webp",
+      images: [
+        { label: "Storefront", src: "/projects/atelier.webp" },
+        { label: "Admin", src: "/projects/atelier-admin.webp" },
+      ],
     },
     {
       name: "The Lokmangal",
