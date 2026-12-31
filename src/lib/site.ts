@@ -220,7 +220,10 @@ export const site = {
       summary:
         "Multi-app storefront and admin setup with custom sub-apps (storefront, admin, lakshay, vasu) built for seasonal fireworks retail operations.",
       stack: ["React", "TypeScript", "Turborepo"],
-      links: [],
+      links: [
+        { label: "kartavyafireworks.netlify.app", href: "https://kartavyafireworks.netlify.app" },
+      ],
+      image: "/projects/kartavya.webp",
     },
     {
       name: "Cinematic Akash",
