@@ -59,7 +59,7 @@ export const site = {
           name: "Paryatech OS",
           period: "2026",
           summary:
-            "Travel-agency CRM + ERP: built the Proposal module and Itinerary Builder (hotel search with provider fallback, costing and transport sync, policy presets, templates, region filtering) and the document intake and PaddleOCR preflight pipeline on private R2 across Booking and Query workflows.",
+            "Travel-agency CRM + ERP: built the Proposal module and Itinerary Builder (hotel search with provider fallback, costing and transport sync, policy presets, templates, region filtering) and the document intake and PaddleOCR preflight pipeline on private R2 across Booking and Query workflows; also contributed security audits and Dokploy/GHCR preview fixes.",
           stack: ["TypeScript", "Cloudflare Workers", "R2", "PaddleOCR"],
           links: [],
         },
@@ -70,6 +70,7 @@ export const site = {
             "Built a 3-Worker travel community core in under a week with DB-backed roles, separate admin and traveller sessions, SQL-composed visibility rules, revision-guarded batch edits, and React Router pre-rendering.",
           stack: ["Cloudflare Workers", "D1", "React Router", "TypeScript"],
           links: [{ label: "atlas.paryatech.in", href: "https://atlas.paryatech.in" }],
+          image: "/projects/atlas.webp",
         },
         {
           name: "Paryatech Statics",
@@ -85,6 +86,30 @@ export const site = {
           summary:
             "Pilgrimage travel app for ~250 travellers shipped across App Store, PWA, and Android APK with full WhatsApp OTP setup and bilingual (EN/HI) admin and traveller flows.",
           stack: ["React 19", "Expo", "Hono", "Drizzle", "D1", "Better Auth"],
+          links: [
+            {
+              label: "App Store",
+              href: "https://apps.apple.com/in/app/mnm-shikharji-yatra-app/id6845374537",
+            },
+            { label: "PWA", href: "https://shikharji-yatra.vimaksh.in/login" },
+            { label: "Android APK", href: "https://shikharji-yatra.vimaksh.in/download" },
+          ],
+          image: "/projects/shikharji.webp",
+        },
+        {
+          name: "Payment Gateway Prototype",
+          period: "2026",
+          summary:
+            "Unified GatewayAdapter over Razorpay, Cashfree, and PhonePe with per-secret AES-256-GCM envelope encryption, webhook signature verification with payment re-fetch, idempotent refunds and payouts, and maker-checker OTP approvals behind Cloudflare Access.",
+          stack: ["TypeScript", "Razorpay", "Cashfree", "PhonePe", "AES-256-GCM"],
+          links: [],
+        },
+        {
+          name: "Local OCR Service",
+          period: "2026",
+          summary:
+            "FastAPI and PaddleOCR (PP-OCRv6) service with Docker (CPU/GPU), React inspection UI, and checksum parsers for Aadhaar (Verhoeff), PAN, and passport TD3 MRZ (17 pytest tests runnable without model weights).",
+          stack: ["Python", "FastAPI", "PaddleOCR", "Docker", "React"],
           links: [],
         },
       ],
@@ -94,7 +119,7 @@ export const site = {
       href: "https://www.businessculture.co.in",
       title: "Full Stack Engineer",
       period: "Dec 2024 – Jul 2026",
-      note: "Also converted ~45k legacy non-Unicode (DevLys) records from Excel to MongoDB and delivered 12+ production websites independently.",
+      note: "Also converted ~45k non-Unicode (DevLys) records from Excel sheets to MongoDB and delivered 12+ production websites independently (corporate sites, lead-gen landing pages, and senior living platform).",
       projects: [
         {
           name: "Vaish Mahasammelan MP",
@@ -103,22 +128,16 @@ export const site = {
             "Community membership platform with conditional multi-step forms (40+ fields), dynamic Razorpay payments, OTP login, paid matrimony and job board modules, automated email/SMS notifications, and an admin panel.",
           stack: ["React", "Vite", "Express", "MongoDB"],
           links: [{ label: "vaishmahasammelanmp.com", href: "https://vaishmahasammelanmp.com" }],
+          image: "/projects/vms.webp",
         },
         {
-          name: "Real-estate CRM",
+          name: "CRM Systems",
           period: "2024 – 25",
           summary:
-            "Internal real-estate lead management CRMs with RBAC, inquiry CRUD, follow-up tracking, analytics dashboards, invoicing, admin user management, and Excel exports.",
+            "Internal real-estate lead management CRMs (Century Group, Krishnashray, Business Culture) with RBAC, inquiry CRUD, follow-up tracking, analytics dashboards, invoicing, admin user management, and Excel exports.",
           stack: ["React", "Express", "MongoDB", "Chart.js"],
           links: [{ label: "crm.s54a.in", href: "https://crm.s54a.in" }],
-        },
-        {
-          name: "The Lokmangal",
-          period: "2025",
-          summary:
-            "News publishing platform with a custom CMS, role-based access, server-rendered social previews, and a migration of 8,000+ legacy articles from MySQL to MongoDB.",
-          stack: ["React", "Node.js", "MongoDB", "AWS EC2"],
-          links: [{ label: "thelokmangal.com", href: "https://www.thelokmangal.com" }],
+          image: "/projects/crm.webp",
         },
       ],
     },
@@ -142,7 +161,12 @@ export const site = {
       links: [
         { label: "obgynprep.in", href: "https://obgynprep.in" },
         { label: "App Store", href: "https://apps.apple.com/in/app/obgyn-prep/id6754720569" },
+        {
+          label: "Google Play",
+          href: "https://play.google.com/store/apps/details?id=com.shradhasoni.obgynprep",
+        },
       ],
+      image: "/projects/obgynprep.webp",
     },
     {
       name: "Raeeth",
@@ -151,6 +175,25 @@ export const site = {
         "Streetwear eCommerce monorepo with a custom WhatsApp integration for sending OTPs and bills, Google OAuth, product variants, cart/order flow, Razorpay payments, and an admin analytics panel.",
       stack: ["Next.js 16", "React 19", "Drizzle", "PostgreSQL", "Better Auth"],
       links: [{ label: "raeeth.in", href: "https://raeeth.in" }],
+      image: "/projects/raeeth.webp",
+    },
+    {
+      name: "The Lokmangal",
+      period: "2025",
+      summary:
+        "News publishing platform with a custom CMS, role-based access, server-rendered meta tags for WhatsApp/social previews, and a migration of 8,000+ legacy articles from MySQL to MongoDB.",
+      stack: ["React", "Node.js", "MongoDB", "AWS EC2"],
+      links: [{ label: "thelokmangal.com", href: "https://www.thelokmangal.com" }],
+      image: "/projects/lokmangal.webp",
+    },
+    {
+      name: "Cinematic Akash",
+      period: "2025",
+      summary:
+        "Next.js SSG portfolio with an SSR-powered CMS, TOTP-secured admin login, Cloudinary presigned uploads, editable video and image content, and one-click redeploys for static public pages.",
+      stack: ["Next.js", "TypeScript", "Cloudinary", "TOTP Auth"],
+      links: [{ label: "cinematicakash.in", href: "https://cinematicakash.in" }],
+      image: "/projects/akash.webp",
     },
   ] satisfies Project[],
 
@@ -165,6 +208,7 @@ export const site = {
         { label: "treeloc.s54a.in", href: "https://treeloc.s54a.in" },
         { label: "GitHub", href: "https://github.com/s54a/treeloc" },
       ],
+      image: "/projects/treeloc.webp",
     },
   ] satisfies Project[],
 };

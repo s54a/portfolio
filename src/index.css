@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/cormorant-garamond";
 @import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/fira-code";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
@@ -10,7 +11,8 @@
 @theme inline {
   --font-heading: "Cormorant Garamond Variable", Georgia, serif;
   --font-sans: "DM Sans Variable", ui-sans-serif, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --font-code: "Fira Code Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "Fira Code Variable", ui-monospace, "SF Mono", Menlo, monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -122,6 +124,12 @@
 
 .eyebrow {
   @apply text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase;
+}
+
+.fira-ligatures {
+  font-family: var(--font-code);
+  font-feature-settings: "liga" 1, "calt" 1;
+  font-variant-ligatures: contextual common-ligatures;
 }
 
 /* Blog post typography */

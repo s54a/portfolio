@@ -12,12 +12,12 @@ export function Section({
 }) {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.6,
-        delay: Math.min(index * 0.04, 0.16),
+        duration: 0.65,
+        delay: Math.min(index * 0.05, 0.15),
         ease: [0.22, 1, 0.36, 1],
       }}
       className="grid gap-5 pt-20 md:grid-cols-[10rem_1fr] md:gap-8"

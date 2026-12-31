@@ -30,15 +30,29 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
   );
 }
 
-function ProjectRow({ project, compact = false }: { project: Project; compact?: boolean }) {
+function ProjectRow({
+  project,
+  compact = false,
+  delay = 0,
+}: {
+  project: Project;
+  compact?: boolean;
+  delay?: number;
+}) {
   const hasImage = Boolean(project.image);
 
   return (
-    <li className={compact ? "py-4" : "py-6"}>
+    <motion.li
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.5, delay: Math.min(delay * 0.06, 0.24), ease }}
+      className={compact ? "py-5" : "py-6"}
+    >
       <div
         className={
           hasImage
-            ? "grid gap-5 sm:grid-cols-[1fr_13rem] sm:items-start sm:gap-8"
+            ? "grid gap-5 sm:grid-cols-[1fr_14rem] sm:items-start sm:gap-8"
             : undefined
         }
       >
@@ -66,19 +80,23 @@ function ProjectRow({ project, compact = false }: { project: Project; compact?: 
                 {link.label}
               </ExternalLink>
             ))}
-            <span className="text-muted-foreground">{project.stack.join(" · ")}</span>
+            <span className="fira-ligatures text-xs text-muted-foreground">
+              {project.stack.join(" · ")}
+            </span>
           </div>
         </div>
         {hasImage ? (
-          <img
-            src={project.image}
-            alt={project.name}
-            loading="lazy"
-            className="aspect-[16/10] w-full rounded-sm border bg-muted object-cover"
-          />
+          <div className="overflow-hidden rounded-sm border bg-muted">
+            <img
+              src={project.image}
+              alt={project.name}
+              loading="lazy"
+              className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.03]"
+            />
+          </div>
         ) : null}
       </div>
-    </li>
+    </motion.li>
   );
 }
 
@@ -91,17 +109,17 @@ export default function Home() {
         src="/graphics/sun.webp"
         alt=""
         aria-hidden
-        initial={{ opacity: 0, y: 24, scale: 0.97 }}
+        initial={{ opacity: 0, y: 48, scale: 0.92 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 1.4, ease }}
+        transition={{ duration: 1.15, ease }}
         className="pointer-events-none absolute -top-4 -right-16 -z-10 w-[15rem] mix-blend-multiply select-none min-[440px]:w-[17rem] sm:-top-16 sm:-right-24 sm:w-[28rem] lg:-right-40 lg:w-[36rem] dark:opacity-80 dark:mix-blend-screen dark:invert"
       />
 
       <header className="pt-20 sm:pt-32">
         <motion.h1
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease }}
+          transition={{ duration: 0.75, ease }}
           className="font-heading text-6xl leading-[0.95] font-medium tracking-tight sm:text-8xl"
         >
           Sooraj
@@ -109,9 +127,9 @@ export default function Home() {
           Gupta
         </motion.h1>
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease }}
+          transition={{ duration: 0.65, delay: 0.16, ease }}
           className="mt-6 text-muted-foreground"
         >
           {site.role}
@@ -119,9 +137,9 @@ export default function Home() {
       </header>
 
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
+        initial={{ opacity: 0, y: 22 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, delay: 0.18, ease }}
+        transition={{ duration: 0.7, delay: 0.28, ease }}
         className="mt-14 grid gap-8 md:grid-cols-[10rem_1fr]"
       >
         <div>
@@ -164,8 +182,8 @@ export default function Home() {
 
               {job.projects.length > 0 ? (
                 <ul className="mt-2 divide-y border-l pl-5">
-                  {job.projects.map((project) => (
-                    <ProjectRow key={project.name} project={project} compact />
+                  {job.projects.map((project, i) => (
+                    <ProjectRow key={project.name} project={project} compact delay={i} />
                   ))}
                 </ul>
               ) : null}
@@ -176,16 +194,16 @@ export default function Home() {
 
       <Section label="Independent" index={1}>
         <ul className="divide-y border-y">
-          {site.independentProjects.map((project) => (
-            <ProjectRow key={project.name} project={project} />
+          {site.independentProjects.map((project, i) => (
+            <ProjectRow key={project.name} project={project} delay={i} />
           ))}
         </ul>
       </Section>
 
       <Section label="Personal" index={2}>
         <ul className="divide-y border-y">
-          {site.personalProjects.map((project) => (
-            <ProjectRow key={project.name} project={project} />
+          {site.personalProjects.map((project, i) => (
+            <ProjectRow key={project.name} project={project} delay={i} />
           ))}
         </ul>
       </Section>
@@ -195,9 +213,9 @@ export default function Home() {
           <PostList posts={posts} />
           <Link
             to="/blog"
-            className="mt-4 inline-block text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="fira-ligatures mt-4 inline-block text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            All posts →
+            All posts -&gt;
           </Link>
         </Section>
       ) : null}
