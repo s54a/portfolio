@@ -50,7 +50,7 @@ export const site = {
   socials: [
     { label: "GitHub", href: "https://github.com/s54a" },
     { label: "LinkedIn", href: "https://linkedin.com/in/s54a" },
-    { label: "X", href: "https://x.com/s54a__" },
+    { label: "X", href: "https://x.com/s54adev" },
     { label: "YouTube", href: "https://dub.sh/youtube-s54a" },
   ],
 

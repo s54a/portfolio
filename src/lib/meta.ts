@@ -26,6 +26,6 @@ export function pageMeta({
     { property: "og:image", content: image },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:image", content: image },
-    { name: "twitter:site", content: "@s54a__" },
+    { name: "twitter:site", content: "@s54adev" },
   ];
 }
