@@ -247,9 +247,29 @@ export const site = {
       name: "Jyamiti Design Studio",
       period: "2025",
       summary:
-        "Architecture and design studio website built with React Router and deployed on Cloudflare.",
+        "Architecture and design studio website in Jabalpur built with React Router and deployed on Cloudflare.",
       stack: ["React Router", "TypeScript", "Tailwind CSS", "Cloudflare"],
-      links: [],
+      links: [
+        {
+          label: "jyamiti-design-studio.s54a.workers.dev",
+          href: "https://jyamiti-design-studio.s54a.workers.dev/",
+        },
+      ],
+      image: "/projects/jyamiti.webp",
+    },
+    {
+      name: "Anshuman Gupta Portfolio",
+      period: "2025",
+      summary:
+        "Portfolio website for an architectural designer and civil engineer deployed on Cloudflare Workers.",
+      stack: ["React", "TypeScript", "Tailwind CSS", "Cloudflare"],
+      links: [
+        {
+          label: "anshuman-gupta.s54a.workers.dev",
+          href: "https://anshuman-gupta.s54a.workers.dev/",
+        },
+      ],
+      image: "/projects/anshuman.webp",
     },
   ] satisfies Project[],
 
